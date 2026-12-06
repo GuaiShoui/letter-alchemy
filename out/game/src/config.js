@@ -15,20 +15,20 @@ export const LETTER_POINTS = {
 };
 
 export const PALETTE = {
-  backdrop: '#171226',
-  panel: '#241c3d',
-  panel2: '#2e2450',
-  gold: '#f2c94c',
-  ember: '#ff7a59',
-  mint: '#7fe3b0',
-  sky: '#7cc7ff',
-  text: '#f4efff',
-  muted: '#b3a8d6',
-  tile: '#3a2f63',
-  tileUsed: '#241c3d',
+  backdrop: '#f5f5f7',
+  panel: '#ffffff',
+  panel2: '#f5f5f7',
+  gold: '#0071e3',
+  ember: '#0071e3',
+  mint: '#007a3d',
+  sky: '#0071e3',
+  text: '#1d1d1f',
+  muted: '#6e6e73',
+  tile: '#ffffff',
+  tileUsed: '#f5f5f7',
 };
 
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+export const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
 
 export const BEST_KEY = 'letter-alchemy.best';
 

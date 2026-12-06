@@ -3,56 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171226'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%E2%9A%97%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='45' font-size='36' font-family='-apple-system, sans-serif' font-weight='600' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <title>Letter Alchemy — brew words, chain them, fill the potion</title>
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: #171226; color: #f4efff;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  #app { max-width: 1080px; margin: 0 auto; padding: 18px 22px 32px; }
-  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .brand { font-size: 26px; font-weight: 800; letter-spacing: 1px; color: #f2c94c; }
-  .stats { display: flex; gap: 18px; font-size: 17px; color: #b3a8d6; }
-  .stats b { color: #f4efff; }
-  .meter { margin: 14px 0 4px; height: 26px; background: #241c3d; border-radius: 13px; position: relative; overflow: hidden; }
-  .meter .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff7a59, #f2c94c); transition: width .3s; }
-  .meter span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
-  .board { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-top: 14px; }
-  .cauldron, .side { background: #241c3d; border-radius: 14px; padding: 18px; }
-  .label { color: #b3a8d6; font-size: 14px; margin-bottom: 6px; }
-  .word { font-size: 44px; font-weight: 800; letter-spacing: 8px; min-height: 56px; color: #f2c94c; }
-  .rack { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
-  .tile { width: 64px; height: 64px; font-size: 30px; font-weight: 800; color: #f4efff;
-    background: #3a2f63; border: 2px solid #5b4a94; border-radius: 12px; cursor: pointer; position: relative; }
-  .tile:hover { border-color: #f2c94c; }
-  .tile.used { background: #241c3d; color: #f2c94c; border-color: #f2c94c; transform: translateY(-6px); }
-  .tile .pts { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #b3a8d6; }
+  html, body { margin: 0; min-height: 100%; background: #f5f5f7; color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  #app { max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .brand { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; }
+  .brand span { color: #0071e3; }
+  .stats { display: flex; gap: 20px; font-size: 15px; color: #6e6e73; }
+  .stats b { color: #1d1d1f; font-weight: 600; }
+  .meter { margin: 20px 0 4px; }
+  .meter .fill { height: 8px; width: 0%; background: #0071e3; border-radius: 999px; transition: width .3s; }
+  .meter span { display: block; margin-top: 8px; font-size: 13px; color: #6e6e73; }
+  .board { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; margin-top: 16px; }
+  .cauldron, .side { background: #fff; border: 1px solid rgba(0, 0, 0, .06); border-radius: 20px; padding: 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04); }
+  .label { color: #6e6e73; font-size: 13px; margin-bottom: 8px; }
+  .word { font-size: 48px; font-weight: 700; letter-spacing: .12em; min-height: 60px; color: #1d1d1f; }
+  .rack { display: flex; gap: 10px; margin: 16px 0 20px; flex-wrap: wrap; }
+  .tile { width: 64px; height: 64px; font-size: 28px; font-weight: 600; color: #1d1d1f;
+    background: #fff; border: 1px solid #d2d2d7; border-radius: 16px; cursor: pointer; position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05); transition: border-color .15s, transform .15s, background .15s; }
+  .tile:hover { border-color: #0071e3; }
+  .tile:active { transform: scale(.96); }
+  .tile.used { background: #f5f5f7; color: #0071e3; border-color: #0071e3; transform: translateY(-4px); box-shadow: none; }
+  .tile .pts { position: absolute; right: 7px; bottom: 5px; font-size: 11px; font-weight: 400; color: #86868b; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px;
-    background: #3a2f63; color: #f4efff; }
-  button:hover { background: #4a3d7d; }
-  #brewBtn { background: #f2c94c; color: #241c3d; font-weight: 800; }
-  .message { margin-top: 14px; min-height: 24px; font-size: 16px; }
-  .message.good { color: #7fe3b0; } .message.bad { color: #ff8a7a; }
-  .side h2 { margin: 0 0 8px; font-size: 18px; }
-  .brewed { list-style: none; padding: 0; margin: 0; font-size: 16px; line-height: 1.7; }
-  .brewed .empty { color: #b3a8d6; }
-  .tip { margin-top: 14px; background: #2e2450; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.5; color: #d9d0f2; }
-  .overlay { display: none; position: fixed; inset: 0; background: rgba(10, 6, 24, .82);
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 18px;
+    background: #f5f5f7; color: #0071e3; font-weight: 600; transition: background .15s, transform .1s; }
+  button:hover { background: #e8e8ed; }
+  button:active { transform: scale(.97); }
+  #brewBtn { background: #0071e3; color: #fff; }
+  #brewBtn:hover { background: #0077ed; }
+  .message { margin-top: 16px; min-height: 24px; font-size: 15px; color: #424245; }
+  .message.good { color: #007a3d; } .message.bad { color: #d70015; }
+  .side h2 { margin: 0 0 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .brewed { list-style: none; padding: 0; margin: 0; font-size: 15px; line-height: 1.9; color: #1d1d1f; }
+  .brewed .empty { color: #86868b; }
+  .tip { margin-top: 16px; background: #f5f5f7; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; color: #424245; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(245, 245, 247, .72);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
     align-items: center; justify-content: center; padding: 20px; z-index: 10; }
   .overlay.show { display: flex; }
-  .card { background: #241c3d; border: 2px solid #5b4a94; border-radius: 18px; padding: 26px 30px;
-    max-width: 620px; width: 100%; }
-  .card h1 { margin: 0 0 6px; font-size: 34px; color: #f2c94c; }
-  .card h2 { margin: 16px 0 6px; font-size: 19px; }
-  .tag { font-size: 17px; color: #d9d0f2; }
-  .rules { font-size: 16px; line-height: 1.65; padding-left: 22px; }
-  .controls { font-size: 14px; color: #b3a8d6; }
-  .big { display: block; margin: 18px auto 4px; background: #f2c94c; color: #241c3d;
-    font-weight: 800; font-size: 19px; padding: 13px 28px; }
-  .fine { text-align: center; font-size: 13px; color: #b3a8d6; }
+  .card { background: rgba(255, 255, 255, .92); border: 1px solid rgba(0, 0, 0, .06); border-radius: 24px; padding: 32px 36px;
+    max-width: 620px; width: 100%; box-shadow: 0 12px 40px rgba(0, 0, 0, .12); }
+  .card h1 { margin: 0 0 8px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; }
+  .card h2 { margin: 20px 0 8px; font-size: 17px; font-weight: 700; }
+  .tag { font-size: 17px; line-height: 1.5; color: #6e6e73; }
+  .rules { font-size: 15px; line-height: 1.7; padding-left: 22px; color: #424245; }
+  .controls { font-size: 14px; color: #6e6e73; }
+  .big { display: block; margin: 20px auto 4px; background: #0071e3; color: #fff;
+    font-weight: 600; font-size: 17px; padding: 13px 28px; }
+  .big:hover { background: #0077ed; }
+  .fine { text-align: center; font-size: 13px; color: #86868b; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 720px) { .board { grid-template-columns: 1fr; } .word { font-size: 34px; } }
+  @media (max-width: 720px) { .board { grid-template-columns: 1fr; } .word { font-size: 36px; } }
 </style>
 </head>
 <body>

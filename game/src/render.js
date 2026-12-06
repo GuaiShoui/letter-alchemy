@@ -12,10 +12,10 @@ export function rankFor(score) {
 export function createRenderer(root) {
   root.innerHTML = `
   <header class="top">
-    <div class="brand">⚗️ LETTER ALCHEMY</div>
+    <div class="brand">Letter <span>Alchemy</span></div>
     <div class="stats">
       <span>Round <b id="round">1/${ROUNDS}</b></span>
-      <span>⏱ <b id="time">${ROUND_SECONDS}s</b></span>
+      <span>Time <b id="time">${ROUND_SECONDS}s</b></span>
       <span>Score <b id="score">0</b></span>
       <span>Best <b id="best">0</b></span>
     </div>
@@ -27,14 +27,14 @@ export function createRenderer(root) {
       <div id="word" class="word">—</div>
       <div id="rack" class="rack"></div>
       <div class="actions">
-        <button id="brewBtn">⚗️ Brew (Enter)</button>
+        <button id="brewBtn">Brew (Enter)</button>
         <button id="clearBtn">Clear (Esc)</button>
         <button id="howBtn">How to play (?)</button>
       </div>
       <div id="message" class="message">Brew your first word — click tiles or type letters.</div>
     </section>
     <aside class="side">
-      <h2>🧪 Brewed words</h2>
+      <h2>Brewed words</h2>
       <ol id="brewed" class="brewed"><li class="empty">Nothing brewed yet.</li></ol>
       <div class="tip"><b>The twist — chains:</b> a word that shares a letter with the last brewed word starts a chain. Chain x2, x3… each adds +5, +10… Brew long words to fill the potion meter.</div>
     </aside>
@@ -93,7 +93,7 @@ export function createRenderer(root) {
       overlay.className = 'overlay show';
       overlay.innerHTML = `
         <div class="card">
-          <h1>⚗️ Letter Alchemy</h1>
+          <h1>Letter Alchemy</h1>
           <p class="tag">Brew words from a rack of letters. Chain them. Fill the potion.</p>
           <h2>How to play</h2>
           <ol class="rules">
@@ -104,7 +104,7 @@ export function createRenderer(root) {
             <li><b>3 rounds × 90 seconds.</b> Brewed tiles are replaced, so the rack never runs dry.</li>
           </ol>
           <p class="controls">Controls: mouse / keyboard — type letters, Enter to brew, Backspace to undo, Esc to clear, ? for help.</p>
-          <button id="startBtn" class="big">▶ Start brewing</button>
+          <button id="startBtn" class="big">Start brewing</button>
           <p class="fine">Best score on this browser: ${best} · No install, no network — just this page.</p>
         </div>`;
       overlay.querySelector('#startBtn').addEventListener('click', onStart);
@@ -113,11 +113,11 @@ export function createRenderer(root) {
       const words = s.brewed.length;
       overlay.innerHTML = `
         <div class="card">
-          <h1>🏆 The cauldron cools</h1>
+          <h1>The cauldron cools</h1>
           <p class="tag">Final score: <b>${s.score}</b> — ${rankFor(s.score)}</p>
           <p>Words brewed: <b>${words}</b> · Best brew: <b>${s.bestWord ? `${s.bestWord.word} (+${s.bestWord.points})` : '—'}</b></p>
           <p class="controls">Beat your best? Brew again and chain longer words.</p>
-          <button id="startBtn" class="big">↻ Brew again</button>
+          <button id="startBtn" class="big">Brew again</button>
           <p class="fine">Best score on this browser: ${best}</p>
         </div>`;
       overlay.querySelector('#startBtn').addEventListener('click', onStart);
