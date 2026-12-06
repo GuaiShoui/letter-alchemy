@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171226'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%E2%9A%97%3C/text%3E%3C/svg%3E">
+<title>Letter Alchemy — brew words, chain them, fill the potion</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #171226; color: #f4efff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { max-width: 1080px; margin: 0 auto; padding: 18px 22px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .brand { font-size: 26px; font-weight: 800; letter-spacing: 1px; color: #f2c94c; }
+  .stats { display: flex; gap: 18px; font-size: 17px; color: #b3a8d6; }
+  .stats b { color: #f4efff; }
+  .meter { margin: 14px 0 4px; height: 26px; background: #241c3d; border-radius: 13px; position: relative; overflow: hidden; }
+  .meter .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff7a59, #f2c94c); transition: width .3s; }
+  .meter span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
+  .board { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-top: 14px; }
+  .cauldron, .side { background: #241c3d; border-radius: 14px; padding: 18px; }
+  .label { color: #b3a8d6; font-size: 14px; margin-bottom: 6px; }
+  .word { font-size: 44px; font-weight: 800; letter-spacing: 8px; min-height: 56px; color: #f2c94c; }
+  .rack { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+  .tile { width: 64px; height: 64px; font-size: 30px; font-weight: 800; color: #f4efff;
+    background: #3a2f63; border: 2px solid #5b4a94; border-radius: 12px; cursor: pointer; position: relative; }
+  .tile:hover { border-color: #f2c94c; }
+  .tile.used { background: #241c3d; color: #f2c94c; border-color: #f2c94c; transform: translateY(-6px); }
+  .tile .pts { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #b3a8d6; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px;
+    background: #3a2f63; color: #f4efff; }
+  button:hover { background: #4a3d7d; }
+  #brewBtn { background: #f2c94c; color: #241c3d; font-weight: 800; }
+  .message { margin-top: 14px; min-height: 24px; font-size: 16px; }
+  .message.good { color: #7fe3b0; } .message.bad { color: #ff8a7a; }
+  .side h2 { margin: 0 0 8px; font-size: 18px; }
+  .brewed { list-style: none; padding: 0; margin: 0; font-size: 16px; line-height: 1.7; }
+  .brewed .empty { color: #b3a8d6; }
+  .tip { margin-top: 14px; background: #2e2450; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.5; color: #d9d0f2; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(10, 6, 24, .82);
+    align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .overlay.show { display: flex; }
+  .card { background: #241c3d; border: 2px solid #5b4a94; border-radius: 18px; padding: 26px 30px;
+    max-width: 620px; width: 100%; }
+  .card h1 { margin: 0 0 6px; font-size: 34px; color: #f2c94c; }
+  .card h2 { margin: 16px 0 6px; font-size: 19px; }
+  .tag { font-size: 17px; color: #d9d0f2; }
+  .rules { font-size: 16px; line-height: 1.65; padding-left: 22px; }
+  .controls { font-size: 14px; color: #b3a8d6; }
+  .big { display: block; margin: 18px auto 4px; background: #f2c94c; color: #241c3d;
+    font-weight: 800; font-size: 19px; padding: 13px 28px; }
+  .fine { text-align: center; font-size: 13px; color: #b3a8d6; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 720px) { .board { grid-template-columns: 1fr; } .word { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
