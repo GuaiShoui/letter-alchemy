@@ -7,6 +7,13 @@ export const MAX_WORD = 8;
 export const POTION_TARGET = 40; // letters brewed to fill the potion meter
 export const GOLDEN_BONUS = 25;
 
+/** Secret Recipe: brewing the round's riddle word. */
+export const SECRET_BONUS = 40;
+/** Distill: a staked brew pays back this many times its points if the next word chains. */
+export const DISTILL_MULTIPLIER = 2;
+/** Catalyst tile: a wild tile, one per rack. */
+export const CATALYST = '★';
+
 /** Scrabble-like letter points: rare letters are the strong reagents. */
 export const LETTER_POINTS = {
   A: 1, B: 3, C: 3, D: 2, E: 1, F: 4, G: 2, H: 4, I: 1, J: 8, K: 5, L: 1,

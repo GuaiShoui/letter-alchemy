@@ -41,6 +41,7 @@ function redraw() {
     () => { game.clearPicked(); redraw(); },
     () => { howOpen = true; renderer.showHow(() => { howOpen = false; redraw(); }); },
     () => { game.start(); redraw(); },
+    () => { game.distill(); redraw(); },
   );
 }
 

@@ -60,3 +60,33 @@ export const SEED_WORDS = [
 
 // Seed words are valid brews too.
 for (const w of SEED_WORDS) WORDS.add(w);
+
+/** One riddle clue per seed word: the round's Secret Recipe. */
+export const RIDDLES = {
+  alchemy: 'Turning lead into gold', breeze: 'A gentle wind', candle: 'Light lives here',
+  dragon: 'It breathes fire', ember: 'A glowing coal', forest: 'Where the trees crowd',
+  garden: 'Where flowers grow', harbor: 'Where ships rest', island: 'Land in the sea',
+  journey: 'A long trip', kitten: 'A baby cat', lantern: 'Light in a paper shell',
+  meadow: 'A grassy field', nature: 'The wild outdoors', ocean: 'The great salt water',
+  planet: 'Earth is one', quartz: 'A crystal stone', rainbow: 'Colour after rain',
+  silver: 'Moon-coloured metal', temple: 'A holy house', unicorn: 'A horse with one horn',
+  velvet: 'Soft as a petal', wizard: 'He casts spells', yellow: "The sun's colour",
+  zephyr: 'A west wind', anchor: 'It holds a ship', baker: 'He makes bread',
+  cabin: 'A small wooden house', dancer: 'She moves to music', eagle: 'King of birds',
+  falcon: 'A hunting bird', glacier: 'A river of ice', hammer: 'It drives nails',
+  ivory: "White as an elephant's tusk", jungle: 'A wild green maze',
+  keeper: 'He guards the gate', lemon: 'Sour and yellow', marble: 'A polished stone',
+  noble: 'A lord or lady', onyx: 'A black gem', pearl: 'A gem from the sea',
+  quiver: 'It holds arrows', rocket: 'It flies to the stars', saddle: "A rider's seat",
+  tiger: 'Striped and fierce', unique: 'One of a kind', violet: 'A purple flower',
+  walnut: 'A hard brown nut', yonder: 'Over there, far away',
+  apple: 'It keeps the doctor away', bread: 'Baked from flour',
+  cloud: 'A white shape in the sky', dream: 'What you see asleep',
+  eager: 'Very keen to start', flame: 'A tongue of fire', grape: 'It becomes wine',
+  honey: 'Made by bees', jewel: 'A precious stone', kite: 'It flies on a string',
+  mango: 'A sweet tropical fruit', night: 'When the stars come out',
+  olive: 'It makes fine oil', peach: 'A fuzzy pink fruit', queen: 'She wears the crown',
+  river: 'It flows to the sea', stone: 'Hard as a rock', unity: 'All as one',
+  vivid: 'Bright and alive', water: 'Drink it every day', youth: 'The spring of life',
+  zebra: 'Striped like a barcode', letter: 'What words are made of',
+};
