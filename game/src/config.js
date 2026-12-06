@@ -18,7 +18,7 @@ export const PALETTE = {
   backdrop: '#f5f5f7',
   panel: '#ffffff',
   panel2: '#f5f5f7',
-  gold: '#0071e3',
+  gold: '#92400e',
   ember: '#0071e3',
   mint: '#007a3d',
   sky: '#0071e3',

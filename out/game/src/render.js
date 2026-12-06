@@ -55,7 +55,7 @@ export function createRenderer(root) {
       <div class="actions">
         <button id="brewBtn">Brew (Enter)</button>
         <button id="clearBtn">Clear (Esc)</button>
-        <button id="howBtn">How to play (?)</button>
+        <button id="howBtn">How to Play (?)</button>
       </div>
       <div id="message" class="message">Brew your first word — click tiles or type letters.</div>
     </section>
@@ -92,7 +92,8 @@ export function createRenderer(root) {
     const b = document.createElement('button');
     b.className = 'tile' + (used ? ' used' : '') + (justPicked ? ' pop' : '');
     b.innerHTML = `${used ? `<span class="ord">${order}</span>` : ''}${letter}<span class="pts">${LETTER_POINTS[letter] ?? 1}</span>`;
-    b.setAttribute('aria-label', `letter ${letter}`);
+    b.setAttribute('aria-pressed', used ? 'true' : 'false');
+    b.setAttribute('aria-label', `letter ${letter}, ${LETTER_POINTS[letter] ?? 1} point${(LETTER_POINTS[letter] ?? 1) === 1 ? '' : 's'}${used ? `, selected, position ${order}` : ''}`);
     b.addEventListener('click', () => onPick(index));
     return b;
   }
@@ -114,7 +115,9 @@ export function createRenderer(root) {
       if (lastRound >= 0) bump(el('statRound'));
       lastRound = s.round;
     }
-    el('statTime').classList.toggle('low', s.screen === 'play' && s.timeLeft <= 10);
+    const lowTime = s.screen === 'play' && s.timeLeft <= 10;
+    el('statTime').classList.toggle('low', lowTime);
+    el('statTime').querySelector('.k').textContent = lowTime ? 'Time · Low' : 'Time';
 
     const pct = Math.min(100, (s.potion / POTION_TARGET) * 100);
     const fill = el('potion');
@@ -207,7 +210,7 @@ export function createRenderer(root) {
             <span class="chip"><b>Golden Potion</b> +25</span>
             <span class="chip"><b>Rank</b> up to Grand Alchemist</span>
           </div>
-          <h2>How to play</h2>
+          <h2>How to Play</h2>
           <ol class="rules">
             <li><b>Pick letters</b> — click the tiles or type on your keyboard. Backspace removes the last letter.</li>
             <li><b>Brew a word</b> — 3 to 8 letters, in the wordbook. Press <b>Enter</b> or Brew.</li>
@@ -216,7 +219,7 @@ export function createRenderer(root) {
             <li><b>3 rounds × 90 seconds.</b> Brewed tiles are replaced, so the rack never runs dry.</li>
           </ol>
           <p class="controls">Controls: mouse / keyboard — type letters, Enter to brew, Backspace to undo, Esc to clear, ? for help.</p>
-          <button id="startBtn" class="big">Start brewing</button>
+          <button id="startBtn" class="big">Start Brewing</button>
           <p class="fine">Best score on this browser: ${best} · No install, no network — just this page.</p>
         </div>`;
       overlay.querySelector('#startBtn').addEventListener('click', onStart);
@@ -234,7 +237,7 @@ export function createRenderer(root) {
             <div class="result-box"><div class="k">Best brew</div><div class="v">${s.bestWord ? s.bestWord.word : '—'}</div>${s.bestWord ? `<div class="sub">+${s.bestWord.points} pts</div>` : ''}</div>
           </div>
           <p class="controls">Beat your best? Brew again and chain longer words.</p>
-          <button id="startBtn" class="big">Brew again</button>
+          <button id="startBtn" class="big">Brew Again</button>
           <p class="fine">Best score on this browser: ${best}</p>
         </div>`;
       overlay.querySelector('#startBtn').addEventListener('click', onStart);
@@ -248,7 +251,7 @@ export function createRenderer(root) {
     overlay.className = 'overlay show';
     overlay.innerHTML = `
       <div class="card">
-        <h1>How to play</h1>
+        <h1>How to Play</h1>
         <ol class="rules">
           <li><b>Pick letters</b> — click the tiles or type. Backspace removes the last letter.</li>
           <li><b>Brew</b> — 3–8 letters in the wordbook, Enter to brew.</li>
@@ -256,7 +259,7 @@ export function createRenderer(root) {
           <li><b>Potion</b> — brewed letters fill the meter; a full meter is +25.</li>
           <li><b>3 rounds × 90 seconds.</b> Used tiles are replaced.</li>
         </ol>
-        <button id="closeBtn" class="big">Back to the cauldron</button>
+        <button id="closeBtn" class="big secondary">Back to the Cauldron</button>
       </div>`;
     overlay.querySelector('#closeBtn').addEventListener('click', onClose);
   }
